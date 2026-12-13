@@ -1,0 +1,6 @@
+print("Press 1 for creating an account")
+print("Press 2 for Depositing the Money")
+print("Press 3 for Withdrawing  the Money")
+print("Press 4 for Details")
+print("Press 5 for Updating the details")
+print("Press 6 for Deleting the Account")

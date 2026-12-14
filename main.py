@@ -62,9 +62,103 @@ class Bank:
             Bank.data.append(info)
             Bank.__update()
 
-           
+    def depositmoney(self):
+        accnumber = input("Please tell your account number: ")
+        pin = int(input("Please tell your pin number: "))
+
+        userdata = [i for i in Bank.data if i['AccountNumber'] == accnumber and i['Pin'] == pin]
+
+        if not userdata:
+            print("Sorry No data is Found")
+
+        else:
+            amount = int(input("Enter the amount you want to deposit: "))
+            if amount > 10000 or amount <= 0:
+                print("Sorry The amount is too much. You can deposit below 10,000")
+
+            else:
+                userdata[0]["Balance"] += amount
+                Bank.__update()
+                print("The amount is deposited Successfully")
 
 
+    def withdrawmoney(self):
+            accnumber = input("Please tell your account number: ")
+            pin = int(input("Please tell your pin number: "))
+
+            userdata = [i for i in Bank.data if i['AccountNumber'] == accnumber and i['Pin'] == pin]
+
+            if not userdata:
+                print("Sorry No data is Found")
+
+            else:
+                amount = int(input("Enter the amount you want to Withdraw: "))
+                if userdata[0]["Balance"] < amount:
+                    print("Sorry You don't have that much.")
+
+                if amount > 10000 or amount <= 0:
+                        print("Sorry The amount is too much. You can Withdraw below 10,000")
+
+                else:
+                    userdata[0]["Balance"] -= amount
+                    Bank.__update()
+                    print("The amount is Withdrew Successfully")
+
+    def showdetails(self):
+        accnumber = input("Please tell your account number: ")
+        pin = int(input("Please tell your pin number: "))
+
+
+        userdata = [i for i in Bank.data if i['AccountNumber'] == accnumber and i['Pin'] == pin]
+        print("Your Information are \n\n")
+
+        for i in userdata[0]:
+            print(f"{i}: {userdata[0][i]}")
+
+
+    def updatedetails(self):
+            accnumber = input("Please tell your account number: ")
+            pin = int(input("Please tell your pin number: "))
+            
+            userdata = [i for i in Bank.data if i['AccountNumber'] == accnumber and i['Pin'] == pin]
+
+            if userdata == False:
+                print("No such user Found")
+
+            else:
+                print("You Cannot change the age, account number, balance")
+
+                print("Fill the details for change or leave it empty i fno change")
+
+                newdata = {
+                    "name": input("Please tell new name or press enter: "),
+                    "Email": input("please enter your new email to press enter to escape:  "),
+                    "Pin": input("Enter new pin or press enter to escape: ")
+                }
+                if newdata["name"] == "":
+                    newdata["name"] = userdata[0]["name"]
+            
+                if newdata["Email"] == "":
+                    newdata["Email"] = userdata[0]["Email"]
+            
+                if newdata["Pin"] == "":
+                    newdata["Pin"] = userdata[0]["Pin"]
+
+                newdata["age"] = userdata[0]["age"]
+                newdata["AccountNumbe"] = userdata[0]["AccountNumbe"]
+                newdata["Balance"] = userdata[0]["Balance"]
+
+                if type(newdata['pin']) == str:
+                    newdata['pin'] = int(newdata['pin'])
+            
+                
+
+
+
+
+        
+
+        
 
 
 
@@ -82,3 +176,15 @@ check = int(input("Tell Your Response: "))
 
 if check == 1:
     user.createaccount()
+
+if check == 2:
+    user.depositmoney()
+
+if check == 3:
+    user.withdrawmoney()
+
+if check == 4:
+    user.showdetails()
+
+if check == 5:
+    user.updatedetails()

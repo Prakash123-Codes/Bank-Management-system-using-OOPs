@@ -4,8 +4,6 @@ import string
 from pathlib import Path
 
 
-
-
 class Bank:
     database = "data.json"
     data = []
@@ -19,11 +17,15 @@ class Bank:
 
     except Exception as err:
         print(f"The error occured as {err}")
+
+
     
     @classmethod
     def __update(cls):
         with open(cls.database, 'w') as fs:
             fs.write(json.dumps(Bank.data))
+
+
 
     @classmethod
     def __accountgenerate(cls):
@@ -34,12 +36,7 @@ class Bank:
         random.shuffle(id)
         return "".join(id)
 
-
-
-
-
-
-    
+   
 
     def createaccount(self):
         info = {
@@ -62,6 +59,10 @@ class Bank:
             Bank.data.append(info)
             Bank.__update()
 
+
+
+
+
     def depositmoney(self):
         accnumber = input("Please tell your account number: ")
         pin = int(input("Please tell your pin number: "))
@@ -80,6 +81,8 @@ class Bank:
                 userdata[0]["Balance"] += amount
                 Bank.__update()
                 print("The amount is deposited Successfully")
+
+
 
 
     def withdrawmoney(self):
@@ -104,6 +107,8 @@ class Bank:
                     Bank.__update()
                     print("The amount is Withdrew Successfully")
 
+
+
     def showdetails(self):
         accnumber = input("Please tell your account number: ")
         pin = int(input("Please tell your pin number: "))
@@ -114,6 +119,8 @@ class Bank:
 
         for i in userdata[0]:
             print(f"{i}: {userdata[0][i]}")
+
+
 
 
     def updatedetails(self):
@@ -145,20 +152,41 @@ class Bank:
                     newdata["Pin"] = userdata[0]["Pin"]
 
                 newdata["age"] = userdata[0]["age"]
-                newdata["AccountNumbe"] = userdata[0]["AccountNumbe"]
+                newdata["AccountNumber"] = userdata[0]["AccountNumber"]
                 newdata["Balance"] = userdata[0]["Balance"]
 
-                if type(newdata['pin']) == str:
-                    newdata['pin'] = int(newdata['pin'])
-            
-                
+                if type(newdata['Pin']) == str:
+                    newdata['Pin'] = int(newdata['Pin'])
+
+
+                for i in newdata:
+                    if newdata[i] == userdata[0][i]:
+                        continue
+                    else:
+                        userdata[0][i] = newdata[i]
+
+                Bank.__update()
+                print("Details Updated successfully")
 
 
 
+    def delete(self):
+        accnumber = input("please tell your account number ")
+        pin = int(input("please tell your pin aswell "))
 
-        
+        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
 
-        
+        if userdata == False:
+            print("No such data exist")
+        else:
+            check = input("Enter y if you actually want to delete and enter n if you don't")
+            if check == 'n' or check == "N":
+                pass
+            else:
+                index = Bank.data.index(userdata[0])
+                Bank.data.pop(index)
+                print("Account Deleted Successfully")
+                Bank.__update()
 
 
 
@@ -188,3 +216,6 @@ if check == 4:
 
 if check == 5:
     user.updatedetails()
+
+if check == 5:
+    user.delete()

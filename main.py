@@ -190,32 +190,34 @@ class Bank:
 
 
 
-user = Bank()
 
-print("Press 1 for creating an account")
-print("Press 2 for Depositing the Money")
-print("Press 3 for Withdrawing  the Money")
-print("Press 4 for Details")
-print("Press 5 for Updating the details")
-print("Press 6 for Deleting the Account")
+if __name__ == "__main__":
 
+    user = Bank()
 
-check = int(input("Tell Your Response: "))
+    print("Press 1 for creating an account")
+    print("Press 2 for Depositing the Money")
+    print("Press 3 for Withdrawing the Money")
+    print("Press 4 for Details")
+    print("Press 5 for Updating the details")
+    print("Press 6 for Deleting the Account")
 
-if check == 1:
-    user.createaccount()
+    check = int(input("Tell Your Response: "))
 
-if check == 2:
-    user.depositmoney()
+    if check == 1:
+        user.createaccount()
 
-if check == 3:
-    user.withdrawmoney()
+    elif check == 2:
+        user.depositmoney()
 
-if check == 4:
-    user.showdetails()
+    elif check == 3:
+        user.withdrawmoney()
 
-if check == 5:
-    user.updatedetails()
+    elif check == 4:
+        user.showdetails()
 
-if check == 5:
-    user.delete()
+    elif check == 5:
+        user.updatedetails()
+
+    elif check == 6:
+        user.delete()
